@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Physics 1 Tutoring | @yourap1tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #121829;
+      --border: #1f2a44;
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.875rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--card);
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 24px 0 56px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    }
+
+    .price-tag {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+
+    .price-tag span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .promo {
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 14px 0 20px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card ul li {
+      padding: 5px 0;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .topic-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .calendar-wrap {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .policy-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .policy-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 0.9rem;
+    }
+
+    .policy-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .policy-item span {
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">AP1<span>Tutor</span></div>
+      <a href="#book" class="btn btn-sm">Book a Session</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">First 1-Hour Session 50% Off ($15)</div>
+      <h1>Stop Guessing on AP Physics 1.<br />Actually Understand It.</h1>
+      <p>
+        1-on-1 online tutoring taught by a high school junior who scored a <strong>5 on AP Physics 1</strong> and finished with a <strong>94 average for the entirety of AP Physics C: Mechanics</strong>. Built for FRQs, tests, labs, and last-minute review.
+      </p>
+      <div class="cta-row">
+        <a href="#book" class="btn">Pick a Time Slot</a>
+        <a href="https://www.instagram.com/yourap1tutor/" target="_blank" rel="noopener" class="btn btn-outline btn-ig">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          DM @yourap1tutor
+        </a>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">5 / 5</div>
+        <div class="stat-label">AP Physics 1 Exam Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">94</div>
+        <div class="stat-label">AP Physics C: Mechanics Average</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$15</div>
+        <div class="stat-label">Intro 1-Hour Session (50% Off)</div>
+      </div>
+    </div>
+
+    <section id="pricing">
+      <h2>Simple Pricing</h2>
+      <p class="section-sub">Pay after your session via Zelle, Venmo, or CashApp. No contracts or packages required.</p>
+      <div class="grid-2">
+        <div class="card featured">
+          <h3>Online 1-on-1 (Google Meet)</h3>
+          <div class="price-tag">$30 <span>/ hour</span></div>
+          <div class="promo">First 1-hour session is $15 (50% off)</div>
+          <ul>
+            <li>Google Meet link sent automatically</li>
+            <li>Live walkthroughs of your homework &amp; FRQs</li>
+            <li>Flexible weekday evenings &amp; weekends (CST)</li>
+            <li>24-hour minimum notice for booking</li>
+          </ul>
+          <a href="#book" class="btn" style="width: 100%; text-align: center;">Book Online Session</a>
+        </div>
+
+        <div class="card">
+          <h3>In-Person (Katy / Fulshear Area)</h3>
+          <div class="price-tag">Opening Soon</div>
+          <div class="promo" style="color: var(--muted);">Available after December 28</div>
+          <ul>
+            <li>Meet at a local library or coffee shop</li>
+            <li>72-hour advance booking required</li>
+            <li>DM on Instagram to join the waitlist</li>
+            <li>Start online today to stay ahead</li>
+          </ul>
+          <a href="https://www.instagram.com/yourap1tutor/" target="_blank" rel="noopener" class="btn btn-outline btn-ig" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Message on Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What We Cover</h2>
+      <p class="section-sub">Every AP Physics 1 unit, lab write-up, and free-response question style.</p>
+      <div class="topics">
+        <span class="topic-pill">Kinematics &amp; Graphs</span>
+        <span class="topic-pill">Forces &amp; FBDs</span>
+        <span class="topic-pill">Work, Energy &amp; Power</span>
+        <span class="topic-pill">Linear Momentum</span>
+        <span class="topic-pill">Torque &amp; Rotation</span>
+        <span class="topic-pill">Simple Harmonic Motion</span>
+        <span class="topic-pill">Fluids</span>
+        <span class="topic-pill">Experimental Design FRQs</span>
+      </div>
+    </section>
+
+    <section id="book">
+      <h2>Book Your Session</h2>
+      <p class="section-sub">Pick an open time slot below—you’ll get a Google Meet invite immediately.</p>
+      <div class="calendar-wrap">
+        <!-- Calendly inline widget begin -->
+        <div class="calendly-inline-widget" data-url="https://calendly.com/ap1tutor/30min" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <!-- Calendly inline widget end -->
+      </div>
+    </section>
+
+    <section>
+      <h2>Policies</h2>
+      <div class="policy-list">
+        <div class="policy-item">
+          <strong>24-Hour Cancellations</strong>
+          <span>Please cancel or reschedule at least 24 hours ahead. Late cancellations carry a 50% fee.</span>
+        </div>
+        <div class="policy-item">
+          <strong>Easy Payments</strong>
+          <span>Zelle, Venmo, or CashApp due right after your session ends.</span>
+        </div>
+        <div class="policy-item">
+          <strong>Be Ready to Go</strong>
+          <span>List your unit/topic in the booking form so we can jump straight into problems.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Questions? DM <a href="https://www.instagram.com/yourap1tutor/" target="_blank" rel="noopener">@yourap1tutor</a> on Instagram.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
